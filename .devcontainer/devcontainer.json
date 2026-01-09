@@ -1,10 +1,19 @@
 {
-  "name": "Dynatrace easyTravel",
+  "name": "Dynatrace easyTravel Codespace",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/docker-compose:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
-  "forwardPorts": [80, 8080, 3000],
-  "postCreateCommand": "docker --version && docker-compose --version"
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y docker-compose curl jq && sudo systemctl enable docker && sudo usermod -aG docker $USER && docker --version && docker-compose --version",
+  "remoteUser": "vscode",
+  "forwardPorts": [80, 8080, 27017, 3000],
+  "portsAttributes": {
+    "80": { "label": "easyTravel UI" },
+    "8080": { "label": "Backend API" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-azuretools.vscode-docker", "ms-kubernetes-tools.vscode-kubernetes-tools"]
+    }
+  }
 }
