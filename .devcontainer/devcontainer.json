@@ -1,0 +1,10 @@
+{
+  "name": "Dynatrace easyTravel",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/docker-compose:2": {}
+  },
+  "forwardPorts": [80, 8080, 3000],
+  "postCreateCommand": "docker --version && docker-compose --version"
+}
